@@ -1,0 +1,1462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF8FB"
+    tools:context=".MainActivity">
+
+    <!-- 1. ПРИВЕТСТВЕННЫЙ ЭКРАН -->
+    <ScrollView
+        android:id="@+id/screenWelcome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="28dp"
+                android:paddingTop="112dp"
+                android:paddingEnd="28dp"
+                android:paddingBottom="150dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rubik_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.03"
+                    android:text="IMPULSE"
+                    android:textColor="#282329"
+                    android:textSize="36sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:includeFontPadding="false"
+                    android:text="Сделай паузу перед покупкой"
+                    android:textColor="#514950"
+                    android:textSize="18sp" />
+
+                <ImageView
+                    android:id="@+id/ivWelcomeIcon"
+                    android:layout_width="126dp"
+                    android:layout_height="126dp"
+                    android:layout_marginTop="44dp"
+                    android:contentDescription="Сумка с сердцем"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/impulse_icon" />
+
+                <TextView
+                    android:layout_width="260dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="1.15"
+                    android:text="Простой способ отказаться от импульсивных покупок и принимать более осознанные решения."
+                    android:textColor="#4C444A"
+                    android:textSize="16sp" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="400dp"
+                android:layout_height="112dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="0dp"
+                android:background="@drawable/bg_welcome_wave" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStart"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="28dp"
+                android:layout_marginEnd="28dp"
+                android:layout_marginBottom="82dp"
+                android:fontFamily="@font/rubik_regular"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Начать"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                app:backgroundTint="#C87588"
+                app:cornerRadius="16dp" />
+
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- 2. ЭКРАН ВХОДА -->
+    <ScrollView
+        android:id="@+id/screenLogin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="30dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="245dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/rubik_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.03"
+                        android:text="IMPULSE"
+                        android:textColor="#B96378"
+                        android:textSize="29sp" />
+
+                    <FrameLayout
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:layout_marginTop="20dp"
+                        android:background="@drawable/bg_auth_icon">
+
+                        <ImageView
+                            android:layout_width="39dp"
+                            android:layout_height="39dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Профиль"
+                            android:src="@drawable/ic_user_outline"
+                            android:tint="#B96378" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:fontFamily="@font/rubik_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="С возвращением!"
+                        android:textColor="#282329"
+                        android:textSize="23sp" />
+
+                    <TextView
+                        android:layout_width="275dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:lineSpacingMultiplier="1.15"
+                        android:text="Войди в аккаунт, чтобы продолжить путь к осознанным покупкам."
+                        android:textColor="#827780"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="25dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="Электронная почта"
+                        android:textColor="#514950"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/etLoginEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_text_field"
+                        android:fontFamily="@font/rubik_regular"
+                        android:hint="Введите электронную почту"
+                        android:inputType="textEmailAddress"
+                        android:paddingStart="15dp"
+                        android:paddingEnd="15dp"
+                        android:singleLine="true"
+                        android:textColor="#282329"
+                        android:textColorHint="#9A8D94"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="Пароль"
+                        android:textColor="#514950"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/etLoginPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_text_field"
+                        android:fontFamily="@font/rubik_regular"
+                        android:hint="Введите пароль"
+                        android:inputType="textPassword"
+                        android:paddingStart="15dp"
+                        android:paddingEnd="15dp"
+                        android:singleLine="true"
+                        android:textColor="#282329"
+                        android:textColorHint="#9A8D94"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+                        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="88dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Войти"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    app:backgroundTint="#C87588"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="22dp"
+                android:layout_marginEnd="22dp"
+                android:layout_marginBottom="25dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/btnOpenRegister"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rubik_regular"
+                    android:padding="5dp"
+                    android:text="Нет аккаунта? Зарегистрироваться"
+                    android:textColor="#B96378"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btnGuestLogin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rubik_regular"
+                    android:padding="5dp"
+                    android:text="Продолжить как гость"
+                    android:textColor="#B96378"
+                    android:textSize="13sp"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/btnBackWelcome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rubik_regular"
+                    android:padding="3dp"
+                    android:text="Назад"
+                    android:textColor="#827780"
+                    android:textSize="12sp"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- 3. ЭКРАН РЕГИСТРАЦИИ -->
+    <ScrollView
+        android:id="@+id/screenRegister"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="23dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="245dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/rubik_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.03"
+                        android:text="IMPULSE"
+                        android:textColor="#B96378"
+                        android:textSize="29sp" />
+
+                    <FrameLayout
+                        android:layout_width="62dp"
+                        android:layout_height="62dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_auth_icon">
+
+                        <ImageView
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Новый пользователь"
+                            android:src="@drawable/ic_user_add"
+                            android:tint="#B96378" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/rubik_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Создать аккаунт"
+                        android:textColor="#282329"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:layout_width="275dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:lineSpacingMultiplier="1.15"
+                        android:text="Начни откладывать ненужные покупки и видеть, сколько ты экономишь."
+                        android:textColor="#827780"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="19dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="Имя"
+                        android:textColor="#514950"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/etRegisterName"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_text_field"
+                        android:fontFamily="@font/rubik_regular"
+                        android:hint="Как к тебе обращаться?"
+                        android:inputType="textPersonName"
+                        android:paddingStart="15dp"
+                        android:paddingEnd="15dp"
+                        android:singleLine="true"
+                        android:textColor="#282329"
+                        android:textColorHint="#9A8D94"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="11dp"
+                        android:layout_marginBottom="7dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="Электронная почта"
+                        android:textColor="#514950"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/etRegisterEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_text_field"
+                        android:fontFamily="@font/rubik_regular"
+                        android:hint="Введите электронную почту"
+                        android:inputType="textEmailAddress"
+                        android:paddingStart="15dp"
+                        android:paddingEnd="15dp"
+                        android:singleLine="true"
+                        android:textColor="#282329"
+                        android:textColorHint="#9A8D94"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="11dp"
+                        android:layout_marginBottom="7dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="Пароль"
+                        android:textColor="#514950"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/etRegisterPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_text_field"
+                        android:fontFamily="@font/rubik_regular"
+                        android:hint="Придумай пароль"
+                        android:inputType="textPassword"
+                        android:paddingStart="15dp"
+                        android:paddingEnd="15dp"
+                        android:singleLine="true"
+                        android:textColor="#282329"
+                        android:textColorHint="#9A8D94"
+                        android:textSize="14sp" />
+
+                    
+                </LinearLayout>
+
+            </LinearLayout>
+
+                        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="88dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Зарегистрироваться"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    app:backgroundTint="#C87588"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnBackToLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="29dp"
+                android:fontFamily="@font/rubik_regular"
+                android:padding="5dp"
+                android:text="Уже есть аккаунт? Войти"
+                android:textColor="#B96378"
+                android:textSize="13sp" />
+
+        </FrameLayout>
+    </ScrollView>
+
+
+
+
+    <!-- 4. ГЛАВНЫЙ ЭКРАН -->
+    <FrameLayout
+        android:id="@+id/screenHome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="22dp"
+                android:paddingTop="0dp"
+                android:paddingEnd="22dp"
+                android:paddingBottom="100dp">
+
+                <!-- Заголовок и профиль -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/rubik_bold"
+                        android:includeFontPadding="false"
+                        android:text="IMPULSE"
+                        android:textColor="#282329"
+                        android:textSize="25sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnProfile"
+                        android:layout_width="88dp"
+                        android:layout_height="36dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="Профиль"
+                        android:textAllCaps="false"
+                        android:textColor="#B96378"
+                        android:textSize="12sp"
+                        app:backgroundTint="#F8E5EB"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="#EADDE2"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvHomeGreeting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/rubik_bold"
+                    android:includeFontPadding="false"
+                    android:text="Привет!"
+                    android:textColor="#282329"
+                    android:textSize="22sp" />
+
+                <!-- Карточка накоплений -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="116dp"
+                    android:layout_marginTop="18dp"
+                    app:cardBackgroundColor="#F8E5EB"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="20dp">
+
+                        <ImageView
+                            android:layout_width="54dp"
+                            android:layout_height="54dp"
+                            android:layout_marginEnd="17dp"
+                            android:contentDescription="Копилка"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/pig_icon" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/rubik_regular"
+                                android:text="Накоплено"
+                                android:textColor="#5B5157"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvSavedMoney"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="@font/rubik_bold"
+                                android:text="0 ₽"
+                                android:textColor="#282329"
+                                android:textSize="27sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="25dp"
+                    android:layout_marginBottom="13dp"
+                    android:fontFamily="@font/rubik_bold"
+                    android:text="Покупки на паузе"
+                    android:textColor="#282329"
+                    android:textSize="17sp" />
+
+                <!-- ПОИСК -->
+                <EditText
+                    android:id="@+id/etSearchPurchase"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_text_field"
+                    android:fontFamily="@font/rubik_regular"
+                    android:hint="Поиск по названию или заметке"
+                    android:inputType="text"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textColor="#282329"
+                    android:textColorHint="#8D8188"
+                    android:textSize="14sp" />
+
+                <!-- ФИЛЬТР И СОРТИРОВКА -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <Spinner
+                        android:id="@+id/spinnerCategoryFilter"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_text_field"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="4dp" />
+
+                    <Spinner
+                        android:id="@+id/spinnerSortOrder"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_text_field"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="4dp" />
+                </LinearLayout>
+
+                <!-- СПИСОК ПОКУПОК -->
+                <LinearLayout
+                    android:id="@+id/layoutPurchases"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ЗАКРЕПЛЁННАЯ КНОПКА ДОБАВЛЕНИЯ -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddPurchase"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="24dp"
+            android:fontFamily="@font/rubik_regular"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:padding="0dp"
+            android:text="+"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp"
+            app:backgroundTint="#C87588"
+            app:cornerRadius="29dp" />
+
+    </FrameLayout>
+
+
+
+
+    <!-- ЭКРАН ПРОФИЛЯ -->
+    <ScrollView
+        android:id="@+id/screenProfile"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="40dp">
+
+            <TextView
+                android:id="@+id/btnBackProfile"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:fontFamily="@font/rubik_regular"
+                android:text="‹  Назад"
+                android:textColor="#B96378"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/rubik_bold"
+                android:text="Профиль"
+                android:textColor="#282329"
+                android:textSize="25sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#EADDE2"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="Имя"
+                        android:textColor="#827780"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvProfileName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/rubik_bold"
+                        android:text="Пользователь"
+                        android:textColor="#282329"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="Аккаунт"
+                        android:textColor="#827780"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvProfileEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="email@example.com"
+                        android:textColor="#282329"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="Накоплено"
+                        android:textColor="#827780"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvProfileSavedMoney"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/rubik_bold"
+                        android:text="0 ₽"
+                        android:textColor="#B96378"
+                        android:textSize="25sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/rubik_regular"
+                android:lineSpacingMultiplier="1.2"
+                android:text="Данные IMPULSE хранятся локально на этом устройстве. Серверная синхронизация не используется."
+                android:textColor="#827780"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnProfileLogout"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="28dp"
+                android:fontFamily="@font/rubik_regular"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Выйти из аккаунта"
+                android:textAllCaps="false"
+                android:textColor="#B96378"
+                android:textSize="15sp"
+                app:backgroundTint="#F8E5EB"
+                app:cornerRadius="16dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 5. ДОБАВЛЕНИЕ ПОКУПКИ -->
+    <ScrollView
+        android:id="@+id/screenAddPurchase"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="0dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="110dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnCancelAdd"
+                        android:layout_width="36dp"
+                        android:layout_height="48dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:gravity="center"
+                        android:text="‹"
+                        android:textColor="#282329"
+                        android:textSize="34sp" />
+
+                    <TextView
+                        android:id="@+id/tvPurchaseFormTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/rubik_bold"
+                        android:includeFontPadding="false"
+                        android:text="Добавить покупку"
+                        android:textColor="#282329"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="9dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:text="Название товара"
+                    android:textColor="#514950"
+                    android:textSize="15sp" />
+
+                <EditText
+                    android:id="@+id/etPurchaseName"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginBottom="19dp"
+                    android:background="@drawable/bg_text_field"
+                    android:fontFamily="@font/rubik_regular"
+                    android:hint="Например, платье"
+                    android:inputType="textCapSentences"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:singleLine="true"
+                    android:textColor="#282329"
+                    android:textColorHint="#8D8188"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="9dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:text="Цена"
+                    android:textColor="#514950"
+                    android:textSize="15sp" />
+
+                <EditText
+                    android:id="@+id/etPurchasePrice"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginBottom="19dp"
+                    android:background="@drawable/bg_text_field"
+                    android:fontFamily="@font/rubik_regular"
+                    android:hint="Например, 4 900"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:singleLine="true"
+                    android:textColor="#282329"
+                    android:textColorHint="#8D8188"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="9dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:text="Категория"
+                    android:textColor="#514950"
+                    android:textSize="15sp" />
+
+                <RadioGroup
+                    android:id="@+id/radioCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginBottom="19dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/radioFashion"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_category_chip"
+                        android:button="@null"
+                        android:checked="true"
+                        android:fontFamily="@font/rubik_regular"
+                        android:gravity="center"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        android:text="Одежда"
+                        android:textColor="@color/category_chip_text"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/radioTech"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_category_chip"
+                        android:button="@null"
+                        android:fontFamily="@font/rubik_regular"
+                        android:gravity="center"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        android:text="Техника"
+                        android:textColor="@color/category_chip_text"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/radioHome"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_category_chip"
+                        android:button="@null"
+                        android:fontFamily="@font/rubik_regular"
+                        android:gravity="center"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        android:text="Дом"
+                        android:textColor="@color/category_chip_text"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/radioOther"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_category_chip"
+                        android:button="@null"
+                        android:fontFamily="@font/rubik_regular"
+                        android:gravity="center"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        android:text="Другое"
+                        android:textColor="@color/category_chip_text"
+                        android:textSize="12sp" />
+                </RadioGroup>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="9dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:text="Причина / заметка"
+                    android:textColor="#514950"
+                    android:textSize="15sp" />
+
+                <EditText
+                    android:id="@+id/etPurchaseReason"
+                    android:layout_width="match_parent"
+                    android:layout_height="112dp"
+                    android:background="@drawable/bg_text_field"
+                    android:fontFamily="@font/rubik_regular"
+                    android:gravity="top"
+                    android:hint="Почему ты хочешь это купить?"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:padding="16dp"
+                    android:textColor="#282329"
+                    android:textColorHint="#8D8188"
+                    android:textSize="15sp" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSavePurchase"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="34dp"
+                android:fontFamily="@font/rubik_regular"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Подождать 24 часа"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                app:backgroundTint="#C87588"
+                app:cornerRadius="16dp" />
+
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- 6. ЭКРАН ОЖИДАНИЯ -->
+    <ScrollView
+        android:id="@+id/screenWaiting"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="0dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="35dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnBackHomeWaiting"
+                        android:layout_width="36dp"
+                        android:layout_height="48dp"
+                        android:fontFamily="@font/rubik_regular"
+                        android:gravity="center"
+                        android:text="‹"
+                        android:textColor="#282329"
+                        android:textSize="34sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/rubik_bold"
+                        android:includeFontPadding="false"
+                        android:text="Ожидание"
+                        android:textColor="#282329"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#EADDE2"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="18dp">
+
+                        <FrameLayout
+                            android:layout_width="58dp"
+                            android:layout_height="58dp"
+                            android:layout_marginEnd="15dp"
+                            android:background="@drawable/bg_auth_icon">
+
+                            <ImageView
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_bag"
+                                android:tint="#B96378" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/tvWaitingPurchase"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/rubik_regular"
+                            android:lineSpacingMultiplier="1.15"
+                            android:text="Покупка"
+                            android:textColor="#282329"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="30dp"
+                    app:cardBackgroundColor="#F8E5EB"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <TextView
+                        android:id="@+id/tvTimer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/rubik_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:paddingStart="12dp"
+                        android:paddingTop="24dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="21dp"
+                        android:text="24:00:00"
+                        android:textColor="#383137"
+                        android:textSize="43sp" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="65dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="часы"
+                        android:textColor="#514850"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="65dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="мин"
+                        android:textColor="#514850"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="65dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:fontFamily="@font/rubik_regular"
+                        android:text="сек"
+                        android:textColor="#514850"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="35dp"
+                    android:contentDescription="Сердце"
+                    android:src="@drawable/ic_heart_outline"
+                    android:tint="#C87588" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="13dp"
+                    android:fontFamily="@font/rubik_bold"
+                    android:text="Не торопись."
+                    android:textColor="#282329"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:layout_width="260dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.15"
+                    android:text="Возможно, завтра ты будешь думать об этой покупке иначе."
+                    android:textColor="#81757C"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenDecision"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="28dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Принять решение сейчас"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    app:backgroundTint="#C87588"
+                    app:cornerRadius="16dp" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- 7. ЭКРАН ПРИНЯТИЯ РЕШЕНИЯ -->
+    <ScrollView
+        android:id="@+id/screenDecision"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="0dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="35dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBackDecision"
+                    android:layout_width="36dp"
+                    android:layout_height="48dp"
+                    android:fontFamily="@font/rubik_regular"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#282329"
+                    android:textSize="34sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rubik_bold"
+                    android:includeFontPadding="false"
+                    android:text="Решение"
+                    android:textColor="#282329"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="22dp"
+                android:fontFamily="@font/rubik_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineSpacingMultiplier="1.1"
+                android:text="Ты всё ещё хочешь эту покупку?"
+                android:textColor="#282329"
+                android:textSize="23sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="#EADDE2"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="18dp">
+
+                    <FrameLayout
+                        android:layout_width="58dp"
+                        android:layout_height="58dp"
+                        android:layout_marginEnd="15dp"
+                        android:background="@drawable/bg_auth_icon">
+
+                        <ImageView
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_bag"
+                            android:tint="#B96378" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/tvDecisionPurchase"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/rubik_regular"
+                        android:lineSpacingMultiplier="1.15"
+                        android:text="Покупка"
+                        android:textColor="#282329"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBuy"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="30dp"
+                android:fontFamily="@font/rubik_regular"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Купить"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                app:backgroundTint="#C87588"
+                app:cornerRadius="16dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSkip"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="13dp"
+                android:fontFamily="@font/rubik_regular"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Отказаться"
+                android:textAllCaps="false"
+                android:textColor="#30282D"
+                android:textSize="16sp"
+                app:backgroundTint="#F7E7EC"
+                app:cornerRadius="16dp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="42dp"
+                app:cardBackgroundColor="#F8E5EB"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="18dp">
+
+                    <ImageView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginEnd="14dp"
+                        android:contentDescription="Копилка"
+                        android:src="@drawable/pig_icon"
+                        android:tint="#B96378" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/rubik_regular"
+                        android:lineSpacingMultiplier="1.15"
+                        android:text="Осознанный выбор помогает экономить."
+                        android:textColor="#5C5158"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>
